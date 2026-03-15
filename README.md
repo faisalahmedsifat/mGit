@@ -20,7 +20,7 @@ MAGit is a command-line tool designed to orchestrate multiple AI coding agents w
 
 ### From Source
 ```bash
-git clone https://github.com/faisal/magit.git
+git clone https://github.com/faisalahmedsifat/magit.git
 cd magit
 make install
 ```
@@ -47,7 +47,8 @@ make install
 4. **Review progress**:
    ```bash
    magit agent list
-   magit diff agent-backend agent-frontend
+   magit diff agent-backend                # Diff agent against main branch
+   magit diff agent-backend agent-frontend # Diff two agents against each other
    ```
 
 5. **Merge work**:

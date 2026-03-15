@@ -1,0 +1,21 @@
+# Binaries
+magit
+bin/
+
+# Test data
+*_test/
+testdata/
+test_repos/
+
+# MAGit Internal (only if running MAGit on this repo during development)
+.magit/
+agents/
+
+# IDEs
+.vscode/
+.idea/
+.claude/
+
+# Go
+vendor/
+*.test

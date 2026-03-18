@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/faisal/magit/internal/errors"
-	"github.com/faisal/magit/internal/meta"
-	"github.com/faisal/magit/internal/repo"
+	"github.com/faisalahmedsifat/mgit/internal/errors"
+	"github.com/faisalahmedsifat/mgit/internal/meta"
+	"github.com/faisalahmedsifat/mgit/internal/repo"
 )
 
 // ResolveResult holds the outcome of a resolution attempt.
@@ -21,7 +21,7 @@ type ResolveResult struct {
 }
 
 // Apply attempts to apply the changes from the analysis to the repository.
-func Apply(r *repo.MAGitRepo, analysis []FileAnalysis, targetBranch string) ([]ResolveResult, error) {
+func Apply(r *repo.MGitRepo, analysis []FileAnalysis, targetBranch string) ([]ResolveResult, error) {
 	var results []ResolveResult
 
 	for _, fa := range analysis {
@@ -29,7 +29,7 @@ func Apply(r *repo.MAGitRepo, analysis []FileAnalysis, targetBranch string) ([]R
 
 		switch fa.Tier {
 		case 1, 3:
-			// Tier 1 and 3 both use git merge-file. 
+			// Tier 1 and 3 both use git merge-file.
 			// Tier 1 succeeds silently, Tier 3 succeeds with exit code 1 (conflicts).
 			conflicts, err := applyThreeWay(r, fa, targetBranch)
 			if err != nil {
@@ -54,7 +54,7 @@ func Apply(r *repo.MAGitRepo, analysis []FileAnalysis, targetBranch string) ([]R
 	return results, nil
 }
 
-func applyThreeWay(r *repo.MAGitRepo, fa FileAnalysis, targetBranch string) ([]meta.ConflictMetadata, error) {
+func applyThreeWay(r *repo.MGitRepo, fa FileAnalysis, targetBranch string) ([]meta.ConflictMetadata, error) {
 	// 1. Get base version
 	basePath := filepath.Join(r.Root, fa.Path)
 	baseData, err := os.ReadFile(basePath)
@@ -64,12 +64,12 @@ func applyThreeWay(r *repo.MAGitRepo, fa FileAnalysis, targetBranch string) ([]m
 	}
 
 	// Work in separate temp files for merge-file
-	tempDir, _ := os.MkdirTemp("", "magit-merge-*")
+	tempDir, _ := os.MkdirTemp("", "mgit-merge-*")
 	defer os.RemoveAll(tempDir)
 
 	currentFile := filepath.Join(tempDir, "current")
 	baseFile := filepath.Join(tempDir, "base")
-	
+
 	if err := os.WriteFile(currentFile, baseData, 0644); err != nil {
 		return nil, err
 	}
@@ -99,7 +99,7 @@ func applyThreeWay(r *repo.MAGitRepo, fa FileAnalysis, targetBranch string) ([]m
 		// Use intuitive labels
 		cmdMerge := exec.Command("git", "merge-file", "-L", "merged", "-L", "base", "-L", hunk.Agent, currentFile, baseFile, otherFile)
 		cmdMerge.Dir = r.Root
-		
+
 		// git merge-file returns 0 on success, 1 on conflict, -ve on error
 		if out, err := cmdMerge.CombinedOutput(); err != nil {
 			if exitErr, ok := err.(*exec.ExitError); ok && exitErr.ExitCode() == 1 {
@@ -132,7 +132,7 @@ func applyThreeWay(r *repo.MAGitRepo, fa FileAnalysis, targetBranch string) ([]m
 	return conflicts, nil
 }
 
-func applyTier2(r *repo.MAGitRepo, fa FileAnalysis, targetBranch string) (bool, []meta.ConflictMetadata, error) {
+func applyTier2(r *repo.MGitRepo, fa FileAnalysis, targetBranch string) (bool, []meta.ConflictMetadata, error) {
 	// 1. Load base version
 	basePath := filepath.Join(r.Root, fa.Path)
 	baseData, err := os.ReadFile(basePath)

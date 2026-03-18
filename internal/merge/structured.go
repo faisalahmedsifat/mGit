@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/faisal/magit/internal/meta"
+	"github.com/faisalahmedsifat/mgit/internal/meta"
 )
 
 // MergeJSON performs a key-level merge of multiple JSON versions.
@@ -79,7 +79,7 @@ func MergeJSON(base []byte, versions map[string][]byte) ([]byte, []meta.Conflict
 				// Note: In Tier 2, we can't easily inject markers into JSON and keep it valid JSON.
 				// For now, we leave the base value or pick one and flag it.
 				// PRD says: "surface as conflict markers if auto-resolution fails".
-				// Since valid JSON can't have markers, we might need a different approach or 
+				// Since valid JSON can't have markers, we might need a different approach or
 				// just fall back to Tier 3 style markers (invalidating the JSON).
 			}
 		}

@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/faisal/magit/internal/errors"
+	"github.com/faisalahmedsifat/mgit/internal/errors"
 )
 
 type ConflictTier int
@@ -49,7 +49,7 @@ func GenerateConflictID(file string, agents []string) string {
 	return "cfl_" + hex.EncodeToString(h.Sum(nil))[:4]
 }
 
-// SaveConflict saves a conflict record to .magit/conflicts/<id>.json.
+// SaveConflict saves a conflict record to .mgit/conflicts/<id>.json.
 func SaveConflict(metaDir string, c ConflictMetadata) error {
 	path := filepath.Join(metaDir, "conflicts", c.ID+".json")
 	data, err := json.MarshalIndent(c, "", "  ")
@@ -64,7 +64,7 @@ func SaveConflict(metaDir string, c ConflictMetadata) error {
 	return nil
 }
 
-// LoadConflict loads a conflict record from .magit/conflicts/<id>.json.
+// LoadConflict loads a conflict record from .mgit/conflicts/<id>.json.
 func LoadConflict(metaDir, id string) (*ConflictMetadata, error) {
 	path := filepath.Join(metaDir, "conflicts", id+".json")
 	data, err := os.ReadFile(path)

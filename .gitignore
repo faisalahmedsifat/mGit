@@ -1,5 +1,5 @@
 # Binaries
-magit
+mgit
 bin/
 
 # Test data
@@ -7,8 +7,8 @@ bin/
 testdata/
 test_repos/
 
-# MAGit Internal (only if running MAGit on this repo during development)
-.magit/
+# mGit Internal (only if running mGit on this repo during development)
+.mgit/
 agents/
 
 # IDEs

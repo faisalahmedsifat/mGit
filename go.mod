@@ -1,4 +1,4 @@
-module github.com/faisal/magit
+module github.com/faisalahmedsifat/mgit
 
 go 1.24.0
 

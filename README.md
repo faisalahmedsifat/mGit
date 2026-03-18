@@ -1,6 +1,6 @@
-# MAGit: Multi-Agent Git Orchestrator
+# mGit: Multi-Agent Git Orchestrator
 
-MAGit is a command-line tool designed to orchestrate multiple AI coding agents working concurrently on the same repository. It provides isolation, visibility, and a sophisticated tiered merge engine to consolidate their work.
+mGit is a command-line tool designed to orchestrate multiple AI coding agents working concurrently on the same repository. It provides isolation, visibility, and a sophisticated tiered merge engine to consolidate their work.
 
 ## Features
 
@@ -20,8 +20,8 @@ MAGit is a command-line tool designed to orchestrate multiple AI coding agents w
 
 ### From Source
 ```bash
-git clone https://github.com/faisalahmedsifat/magit.git
-cd magit
+git clone https://github.com/faisalahmedsifat/mgit.git
+cd mgit
 make install
 ```
 
@@ -29,13 +29,13 @@ make install
 
 1. **Initialize a repository**:
    ```bash
-   magit init
+   mgit init
    ```
 
 2. **Add agents**:
    ```bash
-   magit agent init agent-backend
-   magit agent init agent-frontend
+   mgit agent init agent-backend
+   mgit agent init agent-frontend
    ```
 
 3. **Work in isolation**:
@@ -46,14 +46,14 @@ make install
 
 4. **Review progress**:
    ```bash
-   magit agent list
-   magit diff agent-backend                # Diff agent against main branch
-   magit diff agent-backend agent-frontend # Diff two agents against each other
+   mgit agent list
+   mgit diff agent-backend                # Diff agent against main branch
+   mgit diff agent-backend agent-frontend # Diff two agents against each other
    ```
 
 5. **Merge work**:
    ```bash
-   magit merge agent-backend agent-frontend --into main
+   mgit merge agent-backend agent-frontend --into main
    ```
 
 ## Documentation

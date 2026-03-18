@@ -1,6 +1,6 @@
-# Contributing to MAGit
+# Contributing to mGit
 
-Thank you for your interest in contributing to MAGit!
+Thank you for your interest in contributing to mGit!
 
 ## How to Contribute
 
@@ -21,4 +21,4 @@ Thank you for your interest in contributing to MAGit!
 4. Run tests: `make test`.
 
 ## Code of Conduct
-Please be respectful and professional in all interactions within the MAGit community.
+Please be respectful and professional in all interactions within the mGit community.

@@ -5,9 +5,9 @@ import (
 	"os"
 	"text/tabwriter"
 
-	"github.com/faisal/magit/internal/agent"
-	"github.com/faisal/magit/internal/fmtutil"
-	"github.com/faisal/magit/internal/repo"
+	"github.com/faisalahmedsifat/mgit/internal/agent"
+	"github.com/faisalahmedsifat/mgit/internal/fmtutil"
+	"github.com/faisalahmedsifat/mgit/internal/repo"
 	"github.com/spf13/cobra"
 )
 

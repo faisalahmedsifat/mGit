@@ -3,14 +3,14 @@ package agent
 import (
 	"fmt"
 
-	"github.com/faisal/magit/internal/meta"
-	"github.com/faisal/magit/internal/repo"
+	"github.com/faisalahmedsifat/mgit/internal/meta"
+	"github.com/faisalahmedsifat/mgit/internal/repo"
 	"github.com/go-git/go-git/v5/plumbing"
 )
 
 // GetDiff produces a unified diff between two agent names.
 // If agentB is empty, it compares agentA against "main".
-func GetDiff(r *repo.MAGitRepo, agentA, agentB string) (string, error) {
+func GetDiff(r *repo.MGitRepo, agentA, agentB string) (string, error) {
 	hashA, err := resolveAgentHash(r, agentA)
 	if err != nil {
 		return "", err
@@ -23,7 +23,7 @@ func GetDiff(r *repo.MAGitRepo, agentA, agentB string) (string, error) {
 		if err != nil {
 			ref, err = r.GitRepo.Reference(plumbing.ReferenceName("refs/heads/master"), true)
 		}
-		
+
 		if err != nil {
 			return "", fmt.Errorf("could not resolve main or master branch: %w", err)
 		}
@@ -37,7 +37,7 @@ func GetDiff(r *repo.MAGitRepo, agentA, agentB string) (string, error) {
 
 	commitA, _ := r.GitRepo.CommitObject(hashA)
 	commitB, _ := r.GitRepo.CommitObject(hashB)
-	
+
 	treeA, _ := commitA.Tree()
 	treeB, _ := commitB.Tree()
 
@@ -49,7 +49,7 @@ func GetDiff(r *repo.MAGitRepo, agentA, agentB string) (string, error) {
 	return patch.String(), nil
 }
 
-func resolveAgentHash(r *repo.MAGitRepo, name string) (plumbing.Hash, error) {
+func resolveAgentHash(r *repo.MGitRepo, name string) (plumbing.Hash, error) {
 	registry, err := meta.LoadAgents(r.MetaDir)
 	if err != nil {
 		return plumbing.ZeroHash, err

@@ -4,16 +4,16 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/faisal/magit/internal/meta"
-	"github.com/faisal/magit/internal/repo"
+	"github.com/faisalahmedsifat/mgit/internal/meta"
+	"github.com/faisalahmedsifat/mgit/internal/repo"
 	"github.com/spf13/cobra"
 )
 
 var agentRemoveCmd = &cobra.Command{
-	Use:   "remove <name>",
+	Use:     "remove <name>",
 	Aliases: []string{"rm"},
-	Short: "Remove an agent and its workspace",
-	Args:  cobra.ExactArgs(1),
+	Short:   "Remove an agent and its workspace",
+	Args:    cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		name := args[0]
 		r, err := repo.Open()

@@ -3,19 +3,19 @@ package agent
 import (
 	"fmt"
 
-	"github.com/faisal/magit/internal/meta"
-	"github.com/faisal/magit/internal/repo"
+	"github.com/faisalahmedsifat/mgit/internal/meta"
+	"github.com/faisalahmedsifat/mgit/internal/repo"
 	"github.com/go-git/go-git/v5"
 )
 
 type WorkspaceStatus struct {
-	Staged   []string
-	Unstaged []string
+	Staged    []string
+	Unstaged  []string
 	Untracked []string
 }
 
 // GetStatus returns the worktree status for a specific agent.
-func GetStatus(r *repo.MAGitRepo, agentName string) (*WorkspaceStatus, error) {
+func GetStatus(r *repo.MGitRepo, agentName string) (*WorkspaceStatus, error) {
 	registry, err := meta.LoadAgents(r.MetaDir)
 	if err != nil {
 		return nil, err

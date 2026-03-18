@@ -3,14 +3,14 @@ package cli
 import (
 	"fmt"
 
-	"github.com/faisal/magit/internal/repo"
+	"github.com/faisalahmedsifat/mgit/internal/repo"
 	"github.com/spf13/cobra"
 )
 
 var initCmd = &cobra.Command{
 	Use:   "init [path]",
-	Short: "Initialize a MAGit repository",
-	Long: `Initialize a MAGit repository. Creates .magit/ directory and sets up 
+	Short: "Initialize a mGit repository",
+	Long: `Initialize a mGit repository. Creates .mgit/ directory and sets up 
 shared object store. If path is omitted, initializes in the current directory.`,
 	Args: cobra.MaximumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
@@ -24,7 +24,7 @@ shared object store. If path is omitted, initializes in the current directory.`,
 			return err
 		}
 
-		fmt.Printf("Initialized empty MAGit repository in %s\n", path)
+		fmt.Printf("Initialized empty mGit repository in %s\n", path)
 		return nil
 	},
 }

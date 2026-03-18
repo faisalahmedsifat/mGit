@@ -1,8 +1,8 @@
 package agent
 
 import (
-	"github.com/faisal/magit/internal/meta"
-	"github.com/faisal/magit/internal/repo"
+	"github.com/faisalahmedsifat/mgit/internal/meta"
+	"github.com/faisalahmedsifat/mgit/internal/repo"
 	"github.com/go-git/go-git/v5/plumbing"
 	"github.com/go-git/go-git/v5/plumbing/object"
 )
@@ -13,7 +13,7 @@ type AgentInfo struct {
 }
 
 // ListAgents returns a list of all agents with their last commit info.
-func ListAgents(r *repo.MAGitRepo) ([]AgentInfo, error) {
+func ListAgents(r *repo.MGitRepo) ([]AgentInfo, error) {
 	registry, err := meta.LoadAgents(r.MetaDir)
 	if err != nil {
 		return nil, err

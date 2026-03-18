@@ -1,18 +1,18 @@
 package cli
 
 import (
+	stderrors "errors"
 	"fmt"
 	"os"
-	stderrors "errors"
 
-	"github.com/faisal/magit/internal/errors"
+	"github.com/faisalahmedsifat/mgit/internal/errors"
 	"github.com/spf13/cobra"
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "magit",
-	Short: "MAGit is a Multi-Agent Git Orchestrator",
-	Long: `MAGit allows multiple AI coding agents to work concurrently on the same 
+	Use:   "mgit",
+	Short: "mGit is a Multi-Agent Git Orchestrator",
+	Long: `mGit allows multiple AI coding agents to work concurrently on the same 
 repository by providing isolated worktrees and namespaced refs.`,
 	SilenceUsage:  true,
 	SilenceErrors: true,
@@ -44,4 +44,3 @@ func Execute() {
 		os.Exit(1)
 	}
 }
-

@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/faisal/magit/internal/repo"
+	"github.com/faisalahmedsifat/mgit/internal/repo"
 )
 
 // Hunk represents a contiguous block of changes in a file.
@@ -31,14 +31,14 @@ type FileAnalysis struct {
 var hunkHeaderRegex = regexp.MustCompile(`^@@ -(\d+),?(\d*) \+(\d+),?(\d*) @@`)
 
 // Analyze returns a list of FileAnalysis for the given agents relative to a base branch.
-func Analyze(r *repo.MAGitRepo, agents []string, baseBranch string) ([]FileAnalysis, error) {
+func Analyze(r *repo.MGitRepo, agents []string, baseBranch string) ([]FileAnalysis, error) {
 	// Map of file path to its analysis
 	analysisMap := make(map[string]*FileAnalysis)
 
 	// For each agent, compute hunks relative to base
 	for _, agentName := range agents {
 		agentHeadRef := fmt.Sprintf("refs/agents/%s/heads/main", agentName)
-		
+
 		// Use git diff <base> <agent> --unified=0
 		cmd := exec.Command("git", "diff", baseBranch, agentHeadRef, "--unified=0")
 		cmd.Dir = r.Root
@@ -99,7 +99,7 @@ func Analyze(r *repo.MAGitRepo, agents []string, baseBranch string) ([]FileAnaly
 	for _, fa := range analysisMap {
 		if hasOverlap(fa.Hunks) {
 			fa.Tier = 3 // Default to Tier 3 if overlaps exist
-			
+
 			// Potential Tier 2 if JSON/YAML
 			ext := filepath.Ext(fa.Path)
 			if ext == ".json" || ext == ".yaml" || ext == ".yml" {

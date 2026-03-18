@@ -5,12 +5,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/faisal/magit/internal/repo"
+	"github.com/faisalahmedsifat/mgit/internal/repo"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-func TestMagitInit(t *testing.T) {
+func TestMGitInit(t *testing.T) {
 	dir := t.TempDir()
 
 	r, err := repo.Init(dir)
@@ -21,14 +21,14 @@ func TestMagitInit(t *testing.T) {
 	_, err = os.Stat(filepath.Join(dir, ".git"))
 	assert.NoError(t, err)
 
-	_, err = os.Stat(filepath.Join(dir, ".magit"))
+	_, err = os.Stat(filepath.Join(dir, ".mgit"))
 	assert.NoError(t, err)
 
-	_, err = os.Stat(filepath.Join(dir, ".magit", "indexes"))
+	_, err = os.Stat(filepath.Join(dir, ".mgit", "indexes"))
 	assert.NoError(t, err)
 }
 
-func TestMagitOpen(t *testing.T) {
+func TestMGitOpen(t *testing.T) {
 	dir := t.TempDir()
 
 	_, err := repo.Init(dir)

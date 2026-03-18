@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/faisal/magit/internal/errors"
+	"github.com/faisalahmedsifat/mgit/internal/errors"
 )
 
 type AgentStatus string
@@ -33,7 +33,7 @@ type AgentsRegistry struct {
 	Agents  []AgentMetadata `json:"agents"`
 }
 
-// LoadAgents loads the agents registry from .magit/agents.json.
+// LoadAgents loads the agents registry from .mgit/agents.json.
 func LoadAgents(metaDir string) (*AgentsRegistry, error) {
 	path := filepath.Join(metaDir, "agents.json")
 	if _, err := os.Stat(path); os.IsNotExist(err) {
@@ -53,7 +53,7 @@ func LoadAgents(metaDir string) (*AgentsRegistry, error) {
 	return &registry, nil
 }
 
-// SaveAgents saves the agents registry to .magit/agents.json.
+// SaveAgents saves the agents registry to .mgit/agents.json.
 func SaveAgents(metaDir string, registry *AgentsRegistry) error {
 	path := filepath.Join(metaDir, "agents.json")
 	data, err := json.MarshalIndent(registry, "", "  ")

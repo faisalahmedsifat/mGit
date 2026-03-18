@@ -5,10 +5,10 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/faisal/magit/internal/meta"
-	"github.com/faisal/magit/internal/namespace"
-	"github.com/faisal/magit/internal/repo"
-	"github.com/faisal/magit/internal/worktree"
+	"github.com/faisalahmedsifat/mgit/internal/meta"
+	"github.com/faisalahmedsifat/mgit/internal/namespace"
+	"github.com/faisalahmedsifat/mgit/internal/repo"
+	"github.com/faisalahmedsifat/mgit/internal/worktree"
 	"github.com/spf13/cobra"
 )
 

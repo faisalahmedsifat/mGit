@@ -1,12 +1,12 @@
 package cli
 
 import (
-	"strings"
 	"fmt"
+	"strings"
 
-	"github.com/faisal/magit/internal/errors"
-	"github.com/faisal/magit/internal/merge"
-	"github.com/faisal/magit/internal/repo"
+	"github.com/faisalahmedsifat/mgit/internal/errors"
+	"github.com/faisalahmedsifat/mgit/internal/merge"
+	"github.com/faisalahmedsifat/mgit/internal/repo"
 	"github.com/spf13/cobra"
 )
 

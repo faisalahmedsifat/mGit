@@ -6,16 +6,16 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/faisal/magit/internal/meta"
-	"github.com/faisal/magit/internal/repo"
-	"github.com/faisal/magit/internal/worktree"
+	"github.com/faisalahmedsifat/mgit/internal/meta"
+	"github.com/faisalahmedsifat/mgit/internal/repo"
+	"github.com/faisalahmedsifat/mgit/internal/worktree"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-func TestMagitAgentInit(t *testing.T) {
+func TestMGitAgentInit(t *testing.T) {
 	dir := t.TempDir()
-	
+
 	r, err := repo.Init(dir)
 	require.NoError(t, err)
 
@@ -48,7 +48,7 @@ func TestMagitAgentInit(t *testing.T) {
 	_, err = os.ReadFile(filepath.Join(agent.WorktreePath, ".git"))
 	require.NoError(t, err)
 	// Example content: gitdir: /tmp/.../.git/worktrees/agentA
-	
+
 	// Verify we can commit in the worktree
 	cmd = exec.Command("git", "-C", agent.WorktreePath, "commit", "--allow-empty", "-m", "agent commit")
 	require.NoError(t, cmd.Run())

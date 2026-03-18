@@ -5,19 +5,19 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/faisal/magit/internal/errors"
+	"github.com/faisalahmedsifat/mgit/internal/errors"
 	"github.com/go-git/go-git/v5"
 )
 
-// MAGitRepo represents a MAGit repository.
-type MAGitRepo struct {
+// MGitRepo represents a mGit repository.
+type MGitRepo struct {
 	Root    string          // absolute path to repo root (where .git lives)
-	MetaDir string          // absolute path to .magit/
+	MetaDir string          // absolute path to .mgit/
 	GitRepo *git.Repository // go-git repo handle
 }
 
-// Open walks up from cwd until it finds a directory containing both .git/ and .magit/.
-func Open() (*MAGitRepo, error) {
+// Open walks up from cwd until it finds a directory containing both .git/ and .mgit/.
+func Open() (*MGitRepo, error) {
 	cwd, err := os.Getwd()
 	if err != nil {
 		return nil, &errors.InternalError{Message: "failed to get current working directory", Cause: err}
@@ -26,19 +26,19 @@ func Open() (*MAGitRepo, error) {
 	curr := cwd
 	for {
 		gitPath := filepath.Join(curr, ".git")
-		magitPath := filepath.Join(curr, ".magit")
+		mgitPath := filepath.Join(curr, ".mgit")
 
 		_, gitErr := os.Stat(gitPath)
-		_, magitErr := os.Stat(magitPath)
+		_, mgitErr := os.Stat(mgitPath)
 
-		if gitErr == nil && magitErr == nil {
+		if gitErr == nil && mgitErr == nil {
 			r, err := git.PlainOpen(curr)
 			if err != nil {
 				return nil, &errors.InternalError{Message: "failed to open git repository", Cause: err}
 			}
-			return &MAGitRepo{
+			return &MGitRepo{
 				Root:    curr,
-				MetaDir: magitPath,
+				MetaDir: mgitPath,
 				GitRepo: r,
 			}, nil
 		}
@@ -50,11 +50,11 @@ func Open() (*MAGitRepo, error) {
 		curr = parent
 	}
 
-	return nil, &errors.UserError{Message: "not a magit repository (or any parent up to root)"}
+	return nil, &errors.UserError{Message: "not a mgit repository (or any parent up to root)"}
 }
 
-// Init creates .git (via go-git) and .magit/ scaffold at the given path.
-func Init(path string) (*MAGitRepo, error) {
+// Init creates .git (via go-git) and .mgit/ scaffold at the given path.
+func Init(path string) (*MGitRepo, error) {
 	absPath, err := filepath.Abs(path)
 	if err != nil {
 		return nil, &errors.InternalError{Message: "failed to get absolute path", Cause: err}
@@ -80,21 +80,21 @@ func Init(path string) (*MAGitRepo, error) {
 		}
 	}
 
-	// Create .magit directory
-	metaDir := filepath.Join(absPath, ".magit")
+	// Create .mgit directory
+	metaDir := filepath.Join(absPath, ".mgit")
 	if err := os.MkdirAll(metaDir, 0755); err != nil {
-		return nil, &errors.InternalError{Message: "failed to create .magit directory", Cause: err}
+		return nil, &errors.InternalError{Message: "failed to create .mgit directory", Cause: err}
 	}
 
 	// Create subdirectories
 	subdirs := []string{"indexes", "conflicts"}
 	for _, subdir := range subdirs {
 		if err := os.MkdirAll(filepath.Join(metaDir, subdir), 0755); err != nil {
-			return nil, &errors.InternalError{Message: fmt.Sprintf("failed to create .magit/%s directory", subdir), Cause: err}
+			return nil, &errors.InternalError{Message: fmt.Sprintf("failed to create .mgit/%s directory", subdir), Cause: err}
 		}
 	}
 
-	return &MAGitRepo{
+	return &MGitRepo{
 		Root:    absPath,
 		MetaDir: metaDir,
 		GitRepo: r,

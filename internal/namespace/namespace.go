@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/faisal/magit/internal/errors"
+	"github.com/faisalahmedsifat/mgit/internal/errors"
 )
 
 var agentNameRegex = regexp.MustCompile(`^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$`)

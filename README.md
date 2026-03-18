@@ -23,7 +23,10 @@ mGit is a command-line tool designed to orchestrate multiple AI coding agents wo
 git clone https://github.com/faisalahmedsifat/mgit.git
 cd mgit
 make install
+./bin/mgit --help
 ```
+
+`make install` installs the binary to `./bin/mgit` by default. Override the destination with `GOBIN=/your/bin make install` if you want it on your PATH.
 
 ## Quick Start
 

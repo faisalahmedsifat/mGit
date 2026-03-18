@@ -7,7 +7,7 @@
 Use the `Makefile` as the default interface:
 
 - `make build` builds the local binary at `./mgit`.
-- `make install` installs the CLI from `./cmd/mgit`.
+- `make install` installs the CLI to `./bin/mgit` by default.
 - `make test` runs `go test -v ./...`.
 - `make clean` removes the built binary and local test artifacts such as `agents/` and `.mgit/`.
 

@@ -1,18 +1,29 @@
 .PHONY: build install test clean
 
+GO ?= go
 BINARY_NAME=mgit
+GOCACHE ?= $(CURDIR)/.cache/go-build
+GOBIN ?= $(CURDIR)/bin
 
 build:
-	go build -o $(BINARY_NAME) ./cmd/mgit
+	mkdir -p $(GOCACHE)
+	GOCACHE=$(GOCACHE) $(GO) build -o $(BINARY_NAME) ./cmd/mgit
 
 install:
-	go install ./cmd/mgit
+	mkdir -p $(GOCACHE) $(GOBIN)
+	GOCACHE=$(GOCACHE) GOBIN=$(GOBIN) $(GO) install ./cmd/mgit
+
+install-global:
+	mkdir -p $(GOCACHE)
+	GOCACHE=$(GOCACHE) $(GO) install ./cmd/mgit
 
 test:
-	go test -v ./...
+	mkdir -p $(GOCACHE)
+	GOCACHE=$(GOCACHE) $(GO) test -v ./...
 
 clean:
 	rm -f $(BINARY_NAME)
 	rm -rf testdata/
 	rm -rf agents/
 	rm -rf .mgit/
+	rm -rf .cache/
